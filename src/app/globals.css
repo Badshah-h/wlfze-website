@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 33% 97%;
+    --foreground: 0 0% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 13%;
+    --primary: 224 63% 33%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 33% 95%;
+    --secondary-foreground: 224 63% 33%;
+    --muted: 220 20% 94%;
+    --muted-foreground: 222 20% 50%;
+    --accent: 88 54% 51%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 73% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 224 30% 90%;
+    --input: 224 30% 90%;
+    --ring: 224 63% 33%;
+    --radius: 0.625rem;
+    --chart-1: 224 63% 33%;
+    --chart-2: 88 54% 51%;
+    --chart-3: 37 90% 55%;
+    --chart-4: 0 73% 58%;
+    --chart-5: 222 20% 50%;
+  }
+
+  .dark {
+    --background: 228 55% 8%;
+    --foreground: 225 40% 93%;
+    --card: 224 55% 16%;
+    --card-foreground: 225 40% 93%;
+    --popover: 224 55% 16%;
+    --popover-foreground: 225 40% 93%;
+    --primary: 224 63% 33%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 224 40% 20%;
+    --secondary-foreground: 225 40% 93%;
+    --muted: 224 40% 20%;
+    --muted-foreground: 222 20% 60%;
+    --accent: 88 54% 51%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 73% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 224 40% 22%;
+    --input: 224 40% 22%;
+    --ring: 88 54% 51%;
+    --chart-1: 224 63% 45%;
+    --chart-2: 88 54% 51%;
+    --chart-3: 37 90% 55%;
+    --chart-4: 0 73% 58%;
+    --chart-5: 222 20% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Syne', sans-serif;
+  }
+  .font-mono-data {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .font-body {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+.dot-grid-bg {
+  background-image: radial-gradient(circle, rgba(31, 60, 136, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .dot-grid-bg {
+  background-image: radial-gradient(circle, rgba(141, 198, 63, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.kpi-shadow {
+  box-shadow: 0 4px 24px rgba(31, 60, 136, 0.08);
+}
+
+.dark .kpi-shadow {
+  box-shadow: 0 0 0 1px rgba(141, 198, 63, 0.15);
+}
+
+.panel-shadow {
+  box-shadow: 0 2px 16px rgba(31, 60, 136, 0.06);
+}
+
+.dark .panel-shadow {
+  box-shadow: 0 0 0 1px rgba(141, 198, 63, 0.1);
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(141, 198, 63, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(141, 198, 63, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(141, 198, 63, 0);
+  }
+}
+
+.pulse-live {
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(107, 122, 153, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 122, 153, 0.5);
+}
